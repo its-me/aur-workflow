@@ -3,14 +3,14 @@
 
 pkgname=package
 _pkgname=dummy.releases
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc="Dummy package used to exercise the aur-workflow CI/publish pipeline (tracks tagged releases)"
 arch=('any')
 url="https://github.com/its-me/dummy.releases"
 license=('MIT')
 source=("${_pkgname}-${pkgver}.tar.gz::https://github.com/its-me/dummy.releases/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('74d932abd97d0e101c84df221488705a94967ef11c33d8ef4095c3528910bd55')
+sha256sums=('414127f7170fda255e1b4d3306a76fc5f2c5a7d0ec9b16246dfd2bf8e12f1877')
 
 package() {
     cd "${_pkgname}-${pkgver}"
