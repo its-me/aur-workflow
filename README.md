@@ -55,8 +55,9 @@ instead of the real AUR.
   `its-me/action.aur.publish` to push `release/` or `git/` as `package` /
   `package-git` to `dummy.aur.package` / `dummy.aur.package-git` (via
   `destination`, using dedicated deploy-key secrets — not the real AUR).
-- `update-release.yaml` / `update-git.yaml` — daily (00:30 UTC) and
-  manually dispatched; run `its-me/action.aur.update` to check
+- `update-release.yaml` / `update-git.yaml` — scheduled (release: daily
+  at 00:30 UTC; git: weekly on Sundays at 00:30 UTC) and manually
+  dispatched; run `its-me/action.aur.update` to check
   `dummy.releases` for a new release/commit, bump the PKGBUILD, and — if
   it changed — run `its-me/action.aur.ci` to validate the bump, then
   publish the update the same way.
