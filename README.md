@@ -1,9 +1,14 @@
-# aur-workflow
+# AUR package automation workflow
 
-Template repository holding the CI/CD workflows shared by all `aur.*` AUR
+Automates keeping AUR packages up to date: a daily check for new
+upstream versions, a `PKGBUILD` bump, a CI build, and a push to the AUR.
+Routine version bumps need no manual steps.
+
+This template repository holds the automation shared by all `aur.*` AUR
 package repos: `.github/workflows/*.yaml`, `.github/dependabot.yaml`,
-`.gitignore`, and `LICENSE`. It also hosts two live example packages —
-`release/` and `git/` — that exercise the pipeline end to end, built from
+`.gitignore`, `LICENSE`, and `README.template.md`. It also hosts two
+live example packages — `release/` and `git/` — that exercise the
+pipeline end to end, built from
 [`its-me/dummy.releases`](https://github.com/its-me/dummy.releases) and
 published to
 [`its-me/dummy.aur.package`](https://github.com/its-me/dummy.aur.package) /
@@ -20,7 +25,24 @@ instead of the real AUR.
    `environment.url` and `package-name` input with the actual AUR package
    name.
 3. Add the package's `PKGBUILD` and `.SRCINFO` at the repo root, plus a
-   package-specific `README.md`.
+   package-specific `README.md`: rename
+   [`README.template.md`](README.template.md) to `README.md` (replacing
+   this README) and fill in its placeholders:
+
+   | Placeholder | Value |
+   |---|---|
+   | `{{pkgname}}` | AUR package name (`pkgname`) |
+   | `{{pkgdesc}}` | `pkgdesc` |
+   | `{{upstream_url}}` | upstream project page (`url`) |
+   | `{{upstream_license}}` | upstream license as an SPDX identifier, e.g. `Apache-2.0` |
+   | `{{upstream_license_url}}` | link to the upstream LICENSE file |
+   | `{{upstream_issues_url}}` | upstream issue tracker |
+   | `{{package_type}}` | e.g. `built from the upstream release tarball`, `prebuilt upstream binary`, `built from the latest upstream commit` |
+   | `{{version_tracking}}` | e.g. `latest upstream GitHub release, checked daily`, `latest upstream commit, checked daily` |
+
+   Don't leave `README.template.md` in the package repo:
+   `action.aur.publish` copies every root file except `README.md` and
+   `LICENSE` to the AUR.
 4. Set the `AUR_SSH_KEY` repository secret (Settings → Secrets and
    variables → Actions) — this is not shared automatically across repos
    and must be set individually for every new package repo.
