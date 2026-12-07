@@ -52,9 +52,9 @@ These packages are built by GitHub Actions and are not signed.
 
 This repository is maintained by the [aur-workflow](https://github.com/its-me/aur-workflow) pipeline:
 
-1. **Update** (daily at 00:30 UTC, or run manually) — [AUR Package Update](https://github.com/its-me/action.aur.update) checks upstream for a new version and commits the bumped `PKGBUILD`.
-2. **CI** (on every push and pull request) — [AUR Package CI](https://github.com/its-me/action.aur.ci) lints the `PKGBUILD` with `namcap`, builds the package and, on `main`, attaches it to a GitHub release.
-3. **Publish** (after a successful update, or run manually) — [AUR Package Publish](https://github.com/its-me/action.aur.publish) regenerates `.SRCINFO` and pushes the package to the AUR.
+1. **Update** (daily at 00:30 UTC, or run manually) — [AUR package update](https://github.com/its-me/action.aur.update) checks upstream for a new version and commits the bumped `PKGBUILD`.
+2. **CI** (on every push and pull request) — [AUR package CI](https://github.com/its-me/action.aur.ci) lints the `PKGBUILD` with `namcap`, builds the package and, on `main`, attaches it to a GitHub release.
+3. **Publish** (after a successful update, or run manually) — [AUR package publish](https://github.com/its-me/action.aur.publish) regenerates `.SRCINFO` and pushes the package to the AUR.
 
 ## Maintenance
 
